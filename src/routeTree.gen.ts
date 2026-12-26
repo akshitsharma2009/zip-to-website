@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommunityGuidelinesRouteImport } from './routes/community-guidelines'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiPublicSongsRouteImport } from './routes/api/public/songs'
 
@@ -42,6 +43,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/community-guidelines': typeof CommunityGuidelinesRoute
   '/dashboard': typeof DashboardRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
   '/api/public/songs': typeof ApiPublicSongsRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/community-guidelines': typeof CommunityGuidelinesRoute
   '/dashboard': typeof DashboardRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
   '/api/public/songs': typeof ApiPublicSongsRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/community-guidelines': typeof CommunityGuidelinesRoute
   '/dashboard': typeof DashboardRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
   '/api/public/songs': typeof ApiPublicSongsRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/community-guidelines'
     | '/dashboard'
     | '/privacy'
+    | '/search'
     | '/terms'
     | '/api/public/songs'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/community-guidelines'
     | '/dashboard'
     | '/privacy'
+    | '/search'
     | '/terms'
     | '/api/public/songs'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/community-guidelines'
     | '/dashboard'
     | '/privacy'
+    | '/search'
     | '/terms'
     | '/api/public/songs'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   CommunityGuidelinesRoute: typeof CommunityGuidelinesRoute
   DashboardRoute: typeof DashboardRoute
   PrivacyRoute: typeof PrivacyRoute
+  SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
   ApiPublicSongsRoute: typeof ApiPublicSongsRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityGuidelinesRoute: CommunityGuidelinesRoute,
   DashboardRoute: DashboardRoute,
   PrivacyRoute: PrivacyRoute,
+  SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
   ApiPublicSongsRoute: ApiPublicSongsRoute,
 }

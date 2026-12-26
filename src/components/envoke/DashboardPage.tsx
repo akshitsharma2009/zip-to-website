@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { Music, LogOut, Mail, Calendar, FileCheck } from 'lucide-react';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { Music, LogOut, Mail, Calendar, FileCheck, Search } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/envoke/ui/Button';
 import { supabase } from '@/integrations/supabase/client';
@@ -77,10 +77,19 @@ export default function DashboardPage() {
             </div>
             <span className="font-serif text-xl font-semibold text-cream tracking-tight">{APP_NAME}</span>
           </div>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="w-4 h-4 mr-2" />
-            Sign out
-          </Button>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/search"
+              className="inline-flex min-h-11 items-center gap-2 rounded-btn px-3 text-sm font-medium text-meta-light transition-colors hover:bg-panel/60 hover:text-cream"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              Search songs
+            </Link>
+            <Button variant="ghost" size="sm" onClick={handleSignOut}>
+              <LogOut className="w-4 h-4 mr-2" />
+              Sign out
+            </Button>
+          </div>
         </div>
       </header>
 
